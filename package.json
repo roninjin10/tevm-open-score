@@ -1,13 +1,18 @@
 {
-  "name": "tevm-project",
-  "version": "0.0.0",
+  "name": "tevm-open-score",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "compile": "node scripts/compile.mjs",
+    "build": "node scripts/build.mjs",
+    "verify": "npm test && npm run build && node scripts/browser.mjs && node scripts/check-guide.mjs",
+    "start": "node scripts/serve.mjs",
+    "grade": "node scripts/grade.mjs"
   },
   "dependencies": {
     "@tevm/memory-client": "1.0.0-next.148",
@@ -76,9 +81,23 @@
     "@tevm/webpack-plugin": "1.0.0-next.148",
     "viem": "$viem",
     "ws": "8.23.1",
-    "glob": "11.1.0",
+    "glob": "15.0.17",
     "tmp": "0.2.7",
     "effect": "^3.21.0",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.0",
+    "minimatch": "11.0.28"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "5.2.8",
+    "@fontsource-variable/newsreader": "5.2.8",
+    "@fontsource/ibm-plex-mono": "5.2.7",
+    "buffer": "6.0.3",
+    "esbuild": "0.28.2",
+    "events": "3.3.0",
+    "lucide": "0.545.0",
+    "playwright": "1.64.1",
+    "prettier": "3.6.2",
+    "process": "0.11.10",
+    "solc": "0.8.30"
   }
 }

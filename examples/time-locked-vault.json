@@ -1,0 +1,78 @@
+{
+  "version": 2,
+  "active": "main",
+  "branches": [
+    {
+      "version": 2,
+      "name": "main",
+      "title": "Time-locked vault",
+      "subtitle": "Advance a local clock and find the earliest moment a withdrawal can succeed.",
+      "cells": [
+        {
+          "kind": "fixture",
+          "id": "deploy",
+          "title": "Deploy vault",
+          "unlock": "3600"
+        },
+        {
+          "kind": "call",
+          "id": "stake",
+          "title": "Fund the vault",
+          "after": "deploy",
+          "method": "deposit",
+          "actor": "Alice",
+          "amount": "850"
+        },
+        {
+          "id": "clock",
+          "kind": "time",
+          "title": "Wait one hour",
+          "after": "stake",
+          "seconds": "3600"
+        },
+        {
+          "kind": "call",
+          "id": "release",
+          "title": "Release the deposit",
+          "after": "clock",
+          "method": "withdraw",
+          "actor": "Alice",
+          "amount": "600"
+        },
+        {
+          "kind": "call",
+          "id": "rest",
+          "title": "Read vault balance",
+          "after": "release",
+          "method": "total",
+          "actor": "Alice",
+          "amount": "0"
+        },
+        {
+          "kind": "expect",
+          "id": "expected",
+          "title": "Check remaining units",
+          "after": "rest",
+          "operator": "=",
+          "expected": "250"
+        },
+        {
+          "kind": "plot",
+          "id": "curve",
+          "title": "Vault balance",
+          "sources": [
+            "stake",
+            "clock",
+            "release"
+          ]
+        },
+        {
+          "kind": "markdown",
+          "id": "lesson",
+          "title": "Try it yourself",
+          "text": "**Exercise**\nChange the wait to `3599` seconds. Inspect the revert and its blocked descendants. Fork and restore the shortest successful delay. The clock starts at zero and only advances through time cells."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "version": 2,
+  "active": "main",
+  "branches": [
+    {
+      "version": 2,
+      "name": "main",
+      "title": "Shared balances",
+      "subtitle": "Follow two depositors in one vault and compare their balances with the shared total.",
+      "cells": [
+        {
+          "kind": "fixture",
+          "id": "deploy",
+          "title": "Deploy vault",
+          "unlock": "0"
+        },
+        {
+          "kind": "call",
+          "id": "alice",
+          "title": "Alice deposits",
+          "after": "deploy",
+          "method": "deposit",
+          "actor": "Alice",
+          "amount": "700"
+        },
+        {
+          "kind": "call",
+          "id": "bob",
+          "title": "Bob deposits",
+          "after": "alice",
+          "method": "deposit",
+          "actor": "Bob",
+          "amount": "800"
+        },
+        {
+          "kind": "call",
+          "id": "more",
+          "title": "Alice tops up",
+          "after": "bob",
+          "method": "deposit",
+          "actor": "Alice",
+          "amount": "200"
+        },
+        {
+          "kind": "call",
+          "id": "exit",
+          "title": "Bob withdraws",
+          "after": "more",
+          "method": "withdraw",
+          "actor": "Bob",
+          "amount": "450"
+        },
+        {
+          "kind": "call",
+          "id": "left",
+          "title": "Alice’s balance",
+          "after": "exit",
+          "method": "balance",
+          "actor": "Alice",
+          "amount": "0"
+        },
+        {
+          "kind": "call",
+          "id": "right",
+          "title": "Bob’s balance",
+          "after": "exit",
+          "method": "balance",
+          "actor": "Bob",
+          "amount": "0"
+        },
+        {
+          "kind": "call",
+          "id": "all",
+          "title": "Combined balance",
+          "after": "exit",
+          "method": "total",
+          "actor": "Alice",
+          "amount": "0"
+        },
+        {
+          "kind": "expect",
+          "id": "a",
+          "title": "Check Alice",
+          "after": "left",
+          "operator": "=",
+          "expected": "900"
+        },
+        {
+          "kind": "expect",
+          "id": "b",
+          "title": "Check Bob",
+          "after": "right",
+          "operator": "=",
+          "expected": "350"
+        },
+        {
+          "kind": "expect",
+          "id": "sum",
+          "title": "Check the total",
+          "after": "all",
+          "operator": "=",
+          "expected": "1250"
+        },
+        {
+          "kind": "plot",
+          "id": "curve",
+          "title": "Vault balance",
+          "sources": [
+            "alice",
+            "bob",
+            "more",
+            "exit"
+          ]
+        },
+        {
+          "kind": "markdown",
+          "id": "lesson",
+          "title": "Try it yourself",
+          "text": "**Exercise**\nHave Alice withdraw instead of Bob. Which checks still pass? Update the individual expectations on a fork. The line shows vault totals after each transaction."
+        }
+      ]
+    }
+  ]
+}

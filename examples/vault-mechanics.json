@@ -1,0 +1,80 @@
+{
+  "version": 2,
+  "active": "main",
+  "branches": [
+    {
+      "version": 2,
+      "name": "main",
+      "title": "Vault mechanics",
+      "subtitle": "Trace deposits and withdrawals through a simple vault, then verify the final balance.",
+      "cells": [
+        {
+          "kind": "fixture",
+          "id": "deploy",
+          "title": "Deploy vault",
+          "unlock": "0"
+        },
+        {
+          "kind": "call",
+          "id": "first",
+          "title": "Initial deposit",
+          "after": "deploy",
+          "method": "deposit",
+          "actor": "Alice",
+          "amount": "1000"
+        },
+        {
+          "kind": "call",
+          "id": "topup",
+          "title": "Second deposit",
+          "after": "first",
+          "method": "deposit",
+          "actor": "Alice",
+          "amount": "500"
+        },
+        {
+          "kind": "call",
+          "id": "exit",
+          "title": "Withdraw funds",
+          "after": "topup",
+          "method": "withdraw",
+          "actor": "Alice",
+          "amount": "250"
+        },
+        {
+          "kind": "call",
+          "id": "final",
+          "title": "Read final balance",
+          "after": "exit",
+          "method": "total",
+          "actor": "Alice",
+          "amount": "0"
+        },
+        {
+          "kind": "expect",
+          "id": "check",
+          "title": "Check final balance",
+          "after": "final",
+          "operator": "=",
+          "expected": "1250"
+        },
+        {
+          "kind": "plot",
+          "id": "curve",
+          "title": "Vault balance",
+          "sources": [
+            "first",
+            "topup",
+            "exit"
+          ]
+        },
+        {
+          "kind": "markdown",
+          "id": "lesson",
+          "title": "Try it yourself",
+          "text": "**Exercise**\nChange the initial deposit to `1500`. Fork at “Withdraw funds” and find the withdrawal that restores the original final balance. Keep the assertion fixed."
+        }
+      ]
+    }
+  ]
+}
